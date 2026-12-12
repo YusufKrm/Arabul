@@ -1,0 +1,220 @@
+{
+  "_aciklama": "Arabul fiyat listesi. Tutarlar TL. Bu dosya GitHub'da guncellendiginde butun Arabul programlari bir sonraki acilista yeni degerleri kullanir. Degistirdiginizde guncelleme tarihini de degistirin.",
+  "guncelleme": "2026-06-18",
+  "esik": 50000,
+  "tramerKademeleri": [
+    { "max": 50000, "oran": 1.0 },
+    { "max": 75000, "oran": 0.75 },
+    { "max": 100000, "oran": 0.5 }
+  ],
+  "tramerUstOran": 0.5,
+  "yilAdimlari": {
+    "passat_14": [
+      { "from": 2009, "to": 2010, "diff": 10000 },
+      { "from": 2010, "to": 2011, "diff": 12500 },
+      { "from": 2011, "to": 2012, "diff": 15000 },
+      { "from": 2012, "to": 2013, "diff": 17500 },
+      { "from": 2013, "to": 2014, "diff": 20000 }
+    ],
+    "passat_16": [
+      { "from": 2014, "to": 2015, "diff": 175000 },
+      { "from": 2015, "to": 2016, "diff": 17500 },
+      { "from": 2016, "to": 2017, "diff": 22500 },
+      { "from": 2017, "to": 2018, "diff": 0 }
+    ],
+    "clio": [
+      { "from": 2021, "to": 2022, "diff": 20000 },
+      { "from": 2022, "to": 2023, "diff": 25000 },
+      { "from": 2023, "to": 2024, "diff": 30000 },
+      { "from": 2024, "to": 2025, "diff": 35000 }
+    ],
+    "megane_15": [
+      { "from": 2016, "to": 2017, "diff": 15000 },
+      { "from": 2017, "to": 2018, "diff": 20000 },
+      { "from": 2018, "to": 2019, "diff": 20000 },
+      { "from": 2019, "to": 2020, "diff": 25000 },
+      { "from": 2020, "to": 2021, "diff": 25000 }
+    ],
+    "megane_13": [
+      { "from": 2021, "to": 2022, "diff": 20000 },
+      { "from": 2022, "to": 2023, "diff": 25000 },
+      { "from": 2023, "to": 2024, "diff": 30000 },
+      { "from": 2024, "to": 2025, "diff": 35000 }
+    ],
+    "golf": [
+      { "from": 2013, "to": 2014, "diff": 15000 },
+      { "from": 2014, "to": 2015, "diff": 17500 },
+      { "from": 2015, "to": 2016, "diff": 20000 },
+      { "from": 2016, "to": 2017, "diff": 100000 },
+      { "from": 2017, "to": 2018, "diff": 20000 },
+      { "from": 2018, "to": 2019, "diff": 30000 }
+    ],
+    "corsa": [
+      { "from": 2020, "to": 2021, "diff": 85000 },
+      { "from": 2021, "to": 2022, "diff": 20000 },
+      { "from": 2022, "to": 2023, "diff": 30000 },
+      { "from": 2023, "to": 2024, "diff": 35000 }
+    ],
+    "focus": [
+      { "from": 2019, "to": 2020, "diff": 20000 },
+      { "from": 2020, "to": 2021, "diff": 25000 },
+      { "from": 2021, "to": 2022, "diff": 30000 },
+      { "from": 2022, "to": 2023, "diff": 50000 }
+    ]
+  },
+  "araclar": {
+    "passat": {
+      "ad": "Volkswagen Passat",
+      "bazFiyat": 1250000,
+      "bazKm": 200000,
+      "paketler": { "comfortline": 0, "trendline": -90000 },
+      "paketAdlari": { "comfortline": "Comfortline", "trendline": "Trendline" },
+      "motorlar": {
+        "1.6": { "ad": "1.6 TDI (dizel)", "yilMin": 2014, "yilMax": 2018, "yilAdimi": "passat_16", "bazYil": 2015, "motorFarki": 0 },
+        "1.4": { "ad": "1.4 TSI", "yilMin": 2011, "yilMax": 2014, "yilAdimi": "passat_14", "bazYil": 2014, "motorFarki": -50000 }
+      },
+      "camTavan": { "2014Oncesi": 60000, "2014VeSonrasi": 140000 },
+      "otomatikFarki": 150000,
+      "manuelDususu": 0,
+      "manuelKabul": true,
+      "camTavanZorunlu": false,
+      "kmKademeleri": [
+        { "max": 50000, "drop": 20000 },
+        { "max": 100000, "drop": 30000 },
+        { "max": 150000, "drop": 25000 },
+        { "max": 200000, "drop": 18000 },
+        { "max": 250000, "drop": 10000 }
+      ],
+      "parcalar": {
+        "boya": { "kaput": 45000, "bagaj": 30000, "kapi": 25000, "camurluk": 20000, "diger": 20000 },
+        "degisen": { "kaput": 90000, "bagaj": 50000, "kapi": 35000, "camurluk": 30000, "diger": 30000 }
+      }
+    },
+    "clio": {
+      "ad": "Renault Clio",
+      "bazFiyat": 1200000,
+      "bazKm": 50000,
+      "paketler": { "joy": 0, "touch": 60000, "icon": 85000, "evolution": 120000, "alpine": 200000 },
+      "paketAdlari": { "joy": "Joy", "touch": "Touch", "icon": "Icon", "evolution": "Evolution", "alpine": "Esprit Alpine" },
+      "paketMinYil": { "joy": 2021 },
+      "motorlar": {
+        "1.0": { "ad": "1.0 TCe", "yilMin": 2020, "yilMax": 2026, "yilAdimi": "clio", "bazYil": 2025, "motorFarki": 0 }
+      },
+      "camTavan": null,
+      "otomatikFarki": 0,
+      "manuelDususu": 0,
+      "manuelKabul": true,
+      "camTavanZorunlu": false,
+      "kmKademeleri": [
+        { "max": 50000, "drop": 30000 },
+        { "max": 100000, "drop": 20000 },
+        { "max": 150000, "drop": 10000 }
+      ],
+      "parcalar": {
+        "boya": { "kaput": 40000, "bagaj": 30000, "camurluk": 20000, "kapi": 25000, "diger": 20000 },
+        "degisen": { "kaput": 60000, "bagaj": 45000, "camurluk": 30000, "kapi": 35000, "diger": 30000 }
+      }
+    },
+    "megane": {
+      "ad": "Renault Megane",
+      "bazFiyat": 1310000,
+      "bazKm": 120000,
+      "paketler": { "joy": 0, "touch": 70000, "touchplus": 85000, "icon": 110000 },
+      "paketAdlari": { "joy": "Joy", "touch": "Touch", "touchplus": "Touch Plus", "icon": "Icon" },
+      "motorlar": {
+        "1.5": { "ad": "1.5 dCi", "yilMin": 2016, "yilMax": 2026, "yilAdimi": "megane_15", "bazYil": 2021, "motorFarki": 0 },
+        "1.3": { "ad": "1.3 TCe", "yilMin": 2021, "yilMax": 2026, "yilAdimi": "megane_13", "bazYil": 2025, "motorFarki": 0 }
+      },
+      "camTavan": null,
+      "otomatikFarki": 0,
+      "manuelDususu": 0,
+      "manuelKabul": false,
+      "camTavanZorunlu": false,
+      "kmKademeleri": [
+        { "max": 50000, "drop": 0 },
+        { "max": 100000, "drop": 20000 },
+        { "max": 150000, "drop": 15000 },
+        { "max": 200000, "drop": 10000 }
+      ],
+      "parcalar": {
+        "boya": { "kaput": 45000, "bagaj": 35000, "kapi": 25000, "camurluk": 20000, "diger": 20000 },
+        "degisen": { "kaput": 75000, "bagaj": 50000, "kapi": 35000, "camurluk": 30000, "diger": 30000 }
+      }
+    },
+    "golf": {
+      "ad": "Volkswagen Golf",
+      "bazFiyat": 1330000,
+      "bazKm": 80000,
+      "paketler": { "comfortline": 0, "highline": 65000 },
+      "paketAdlari": { "comfortline": "Comfortline", "highline": "Highline" },
+      "motorlar": {
+        "1.6": { "ad": "1.6 TDI", "yilMin": 2013, "yilMax": 2019, "yilAdimi": "golf", "bazYil": 2019, "motorFarki": 0 }
+      },
+      "camTavan": { "hepsi": 100000 },
+      "otomatikFarki": 0,
+      "manuelDususu": 150000,
+      "manuelKabul": true,
+      "camTavanZorunlu": false,
+      "kmKademeleri": [
+        { "max": 50000, "drop": 25000 },
+        { "max": 100000, "drop": 20000 },
+        { "max": 150000, "drop": 15000 },
+        { "max": 200000, "drop": 15000 },
+        { "max": 250000, "drop": 10000 }
+      ],
+      "parcalar": {
+        "boya": { "kaput": 50000, "bagaj": 35000, "kapi": 25000, "camurluk": 20000, "diger": 20000 },
+        "degisen": { "kaput": 85000, "bagaj": 55000, "kapi": 35000, "camurluk": 30000, "diger": 30000 }
+      }
+    },
+    "corsa": {
+      "ad": "Opel Corsa",
+      "bazFiyat": 1190000,
+      "bazKm": 74000,
+      "paketler": { "elegance": 0, "ultimate": 60000 },
+      "paketAdlari": { "elegance": "Elegance", "ultimate": "Ultimate" },
+      "motorlar": {
+        "1.2t": { "ad": "1.2 Turbo", "yilMin": 2020, "yilMax": 2026, "yilAdimi": "corsa", "bazYil": 2024, "motorFarki": 0 }
+      },
+      "camTavan": { "hepsi": 90000 },
+      "otomatikFarki": 0,
+      "manuelDususu": 0,
+      "manuelKabul": true,
+      "camTavanZorunlu": true,
+      "kmKademeleri": [
+        { "max": 50000, "drop": 20000 },
+        { "max": 100000, "drop": 17500 },
+        { "max": 150000, "drop": 15000 }
+      ],
+      "parcalar": {
+        "boya": { "kaput": 50000, "bagaj": 40000, "kapi": 25000, "camurluk": 20000, "diger": 20000 },
+        "degisen": { "kaput": 70000, "bagaj": 55000, "kapi": 35000, "camurluk": 30000, "diger": 30000 }
+      }
+    },
+    "focus": {
+      "ad": "Ford Focus",
+      "bazFiyat": 1300000,
+      "bazKm": 170000,
+      "paketler": { "trendx": 0, "titanium": 125000 },
+      "paketAdlari": { "trendx": "Trend X", "titanium": "Titanium" },
+      "motorlar": {
+        "1.5": { "ad": "1.5 EcoBlue / EcoBoost", "yilMin": 2019, "yilMax": 2026, "yilAdimi": "focus", "bazYil": 2023, "motorFarki": 0 }
+      },
+      "camTavan": { "hepsi": 100000 },
+      "otomatikFarki": 0,
+      "manuelDususu": 0,
+      "manuelKabul": false,
+      "camTavanZorunlu": false,
+      "kmKademeleri": [
+        { "max": 50000, "drop": 20000 },
+        { "max": 100000, "drop": 17500 },
+        { "max": 150000, "drop": 15000 },
+        { "max": 200000, "drop": 12500 }
+      ],
+      "parcalar": {
+        "boya": { "kaput": 60000, "bagaj": 40000, "kapi": 25000, "camurluk": 20000, "diger": 20000 },
+        "degisen": { "kaput": 90000, "bagaj": 55000, "kapi": 40000, "camurluk": 30000, "diger": 25000 }
+      }
+    }
+  }
+}

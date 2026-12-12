@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabul · Araç Değer Hesaplama</title>
+<style>
+  :root {
+    --bg: #f4f4f2; --card: #ffffff; --ink: #141414; --muted: #6b6b6b; --line: #e2e2de;
+    --soft: #f7f7f5; --good: #1e7a46; --bad: #b3261e; --mid: #8a6a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { background: var(--ink); color: #fff; padding: 18px 28px; display: flex; align-items: baseline; gap: 14px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .3px; }
+  header span { color: #b5b5b5; font-size: 14px; }
+  main { max-width: 1180px; margin: 24px auto; padding: 0 20px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 0 0 12px; }
+  h2:not(:first-child) { margin-top: 22px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  select, input[type=number], input[type=text] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfcfca; border-radius: 7px; font: inherit; background: #fff; color: var(--ink);
+  }
+  select:focus, input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+  .checks { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 4px; }
+  .checks label { display: flex; align-items: center; gap: 7px; color: var(--ink); font-size: 14px; margin: 0; cursor: pointer; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  table.parts { width: 100%; border-collapse: collapse; }
+  .parts td { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .parts td:last-child { width: 46%; }
+  .parts select { padding: 6px 8px; }
+  .parts tr:last-child td { border-bottom: none; }
+  button { margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: 600 16px "Segoe UI", sans-serif; cursor: pointer; }
+  button:hover { background: #333; }
+  .result { position: sticky; top: 20px; }
+  .value { font-size: 38px; font-weight: 700; letter-spacing: -.5px; margin: 2px 0 2px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .verdict { margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-weight: 600; }
+  .verdict.altinda { background: #e7f4ec; color: var(--good); }
+  .verdict.ustunde { background: #fbe9e7; color: var(--bad); }
+  .verdict.yakin { background: #fbf3dc; color: var(--mid); }
+  .verdict small { display: block; font-weight: 400; margin-top: 2px; color: inherit; opacity: .9; }
+  .errors { background: #fbe9e7; color: var(--bad); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .errors div + div { margin-top: 4px; }
+  table.breakdown { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+  .breakdown td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .breakdown td.amt { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .breakdown .desc { color: var(--muted); font-size: 12.5px; }
+  .neg { color: var(--bad); } .pos { color: var(--good); }
+  .breakdown tr.total td { border-bottom: none; font-weight: 700; padding-top: 10px; }
+  .empty { color: var(--muted); }
+  .durum { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; color: #d0d0d0; }
+  .durum i { width: 8px; height: 8px; border-radius: 50%; background: #888; display: inline-block; }
+  .durum.guncel i { background: #3ccf7a; } .durum.eski i { background: #e0b03a; }
+  footer { max-width: 1180px; margin: 0 auto 30px; padding: 0 20px; color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .result { position: static; } }
+</style>
+</head>
+<body>
+<header><h1>Arabul</h1><span>İkinci el araç piyasa değeri hesaplama</span><div class="durum" id="durum"><i></i><b>Fiyat listesi yükleniyor…</b></div></header>
+<main>
+  <section class="card">
+    <h2>Araç</h2>
+    <div class="grid">
+      <div><label for="arac">Marka / Model</label><select id="arac"></select></div>
+      <div><label for="motor">Motor</label><select id="motor"></select></div>
+      <div><label for="paket">Paket</label><select id="paket"></select></div>
+      <div><label for="yil">Model yılı</label><select id="yil"></select></div>
+      <div><label for="km">Kilometre</label><input id="km" type="number" min="0" step="1000" placeholder="örn. 95000"></div>
+      <div><label for="vites">Vites</label><select id="vites"><option>Otomatik</option><option>Manuel</option></select></div>
+      <div><label for="tramer">Tramer kaydı (TL)</label><input id="tramer" type="number" min="0" step="1000" value="0"></div>
+      <div><label for="ilan">İlan fiyatı (TL, isteğe bağlı)</label><input id="ilan" type="number" min="0" step="1000" placeholder="karşılaştırmak için"></div>
+    </div>
+    <div class="checks" style="margin-top:14px">
+      <label><input type="checkbox" id="cam"> Cam tavan var</label>
+      <label><input type="checkbox" id="agir"> Ağır hasar kaydı var</label>
+      <label id="b8wrap"><input type="checkbox" id="b8"> 2015 çıkışlı (B8 kasa)</label>
+    </div>
+
+    <h2>Boya / Değişen</h2>
+    <table class="parts" id="parts"></table>
+    <div class="hint">Tamponlar fiyatı etkilemez. Tavanı boyalı veya değişen araçlar değerlendirilmez.</div>
+
+    <button id="hesapla">Değeri hesapla</button>
+  </section>
+
+  <section class="card result" id="sonuc">
+    <h2>Tahmini piyasa değeri</h2>
+    <div class="empty">Araç bilgilerini girip "Değeri hesapla"ya basın.</div>
+  </section>
+</main>
+<footer id="altbilgi"></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const tl = n => Math.round(n).toLocaleString("tr-TR") + " TL";
+const DURUMLAR = [["orijinal", "Orijinal"], ["lokal", "Lokal boyalı"], ["boya", "Boyalı"], ["degisen", "Değişen"]];
+let VERI = null;
+
+function doldur(sel, ogeler) {
+  const once = sel.value;
+  sel.innerHTML = ogeler.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+  if (ogeler.some(([v]) => v === once)) sel.value = once;
+}
+
+function aracDegisti() {
+  const a = VERI.araclar[$("arac").value];
+  doldur($("motor"), Object.entries(a.motorlar).map(([k, m]) => [k, m.ad]));
+  doldur($("paket"), Object.keys(a.paketler).map(k => [k, a.paketAdlari[k] || k]));
+  motorDegisti();
+  $("cam").parentElement.style.display = a.camTavan ? "" : "none";
+  if (!a.camTavan) $("cam").checked = false;
+  if (a.camTavanZorunlu) $("cam").checked = true;
+  $("vites").value = a.manuelKabul ? $("vites").value : "Otomatik";
+}
+
+function motorDegisti() {
+  const a = VERI.araclar[$("arac").value], m = a.motorlar[$("motor").value];
+  const yillar = [];
+  for (let y = m.yilMax; y >= m.yilMin; y--) yillar.push([y, y]);
+  doldur($("yil"), yillar);
+  b8Goster();
+}
+
+function b8Goster() {
+  const goster = $("arac").value === "passat" && $("motor").value === "1.6" && $("yil").value === "2014";
+  $("b8wrap").style.display = goster ? "" : "none";
+  if (!goster) $("b8").checked = false;
+}
+
+function parcaTablosu() {
+  $("parts").innerHTML = Object.entries(ArabulHesap.PARCA_ADI).map(([k, ad]) =>
+    `<tr><td>${ad}</td><td><select data-parca="${k}">${DURUMLAR.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></td></tr>`
+  ).join("");
+}
+
+function hesapla() {
+  const parcalar = {};
+  document.querySelectorAll("[data-parca]").forEach(s => parcalar[s.dataset.parca] = s.value);
+  const g = {
+    arac: $("arac").value, motor: $("motor").value, paket: $("paket").value, yil: Number($("yil").value),
+    km: Number($("km").value), vites: $("vites").value, camTavan: $("cam").checked, agirHasar: $("agir").checked,
+    b8: $("b8").checked, tramer: Number($("tramer").value), ilanFiyati: Number($("ilan").value), parcalar,
+  };
+  const s = ArabulHesap.hesapla(VERI, g);
+  const a = VERI.araclar[g.arac];
+  let h = "<h2>Tahmini piyasa değeri</h2>";
+  if (s.red.length) {
+    h += `<div class="errors">${s.red.map(r => `<div>${r}</div>`).join("")}</div>`;
+    h += `<div class="sub">Bu bilgilerle güvenilir bir değer biçilemiyor.</div>`;
+    $("sonuc").innerHTML = h; return;
+  }
+  h += `<div class="value">${tl(s.deger)}</div>`;
+  h += `<div class="sub">${a.ad} ${a.motorlar[g.motor].ad} · ${a.paketAdlari[g.paket]} · ${g.yil} · ${g.km.toLocaleString("tr-TR")} km · ${g.vites}</div>`;
+  if (s.karar) {
+    const metin = {
+      altinda: ["İlan piyasa değerinin altında", `Tahmini değerden ${tl(s.fark)} ucuz.`],
+      ustunde: ["İlan piyasa değerinin üstünde", `Tahmini değerden ${tl(-s.fark)} pahalı.`],
+      yakin: ["İlan fiyatı piyasa değerine yakın", s.fark >= 0 ? `Tahmini değerden ${tl(s.fark)} ucuz.` : `Tahmini değerden ${tl(-s.fark)} pahalı.`],
+    }[s.karar];
+    h += `<div class="verdict ${s.karar}">${metin[0]}<small>${metin[1]}</small></div>`;
+  }
+  h += `<table class="breakdown">`;
+  s.kalemler.forEach((k, i) => {
+    if (i > 0 && !k.tutar) return;
+    const cls = i === 0 ? "" : k.tutar < 0 ? "neg" : "pos";
+    const t = i === 0 ? tl(k.tutar) : (k.tutar > 0 ? "+" : "−") + tl(Math.abs(k.tutar));
+    h += `<tr><td>${k.ad}<div class="desc">${k.aciklama}</div></td><td class="amt ${cls}">${t}</td></tr>`;
+  });
+  h += `<tr class="total"><td>Tahmini değer</td><td class="amt">${tl(s.deger)}</td></tr></table>`;
+  $("sonuc").innerHTML = h;
+}
+
+function scriptYukle(src) {
+  return new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+}
+
+function tarih(s) {
+  const d = new Date(s);
+  return isNaN(d) ? s : d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+async function durumGoster() {
+  const d = await (await fetch("/durum", { cache: "no-store" })).json();
+  const el = $("durum"), liste = VERI.guncelleme ? tarih(VERI.guncelleme) : "";
+  if (d.fiyatKaynagi === "guncel") {
+    el.className = "durum guncel";
+    el.querySelector("b").textContent = `Fiyat listesi güncel${liste ? " · " + liste : ""}`;
+  } else if (d.fiyatKaynagi === "kayitli") {
+    el.className = "durum eski";
+    el.querySelector("b").textContent = `İnternet yok: en son indirilen liste kullanılıyor${liste ? " (" + liste + ")" : ""}`;
+  } else {
+    el.className = "durum eski";
+    el.querySelector("b").textContent = `İnternet yok: programdaki liste kullanılıyor${liste ? " (" + liste + ")" : ""}`;
+  }
+}
+
+async function basla() {
+  await scriptYukle("calc.js");
+  if (!window.ArabulHesap) await scriptYukle("calc.js?kaynak=gomulu");
+  VERI = await (await fetch("fiyatlar.json", { cache: "no-store" })).json();
+  durumGoster().catch(() => {});
+  doldur($("arac"), Object.entries(VERI.araclar).map(([k, a]) => [k, a.ad]));
+  parcaTablosu();
+  aracDegisti();
+  $("arac").onchange = aracDegisti;
+  $("motor").onchange = motorDegisti;
+  $("yil").onchange = b8Goster;
+  $("hesapla").onclick = hesapla;
+  document.addEventListener("keydown", e => { if (e.key === "Enter") hesapla(); });
+  $("altbilgi").textContent = "Değerler Arabul fiyat listesine göre hesaplanan bir tahmindir. Fiyat listesi ve hesap yöntemi her açılışta otomatik olarak güncellenir.";
+  setInterval(() => fetch("/nabiz", { method: "POST" }).catch(() => {}), 3000);
+}
+basla();
+</script>
+</body>
+</html>
